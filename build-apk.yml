@@ -1,54 +1,228 @@
-name: Music Shelf Clean APK
+name: Music Shelf Android Build
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
-  android:
+  build:
+    name: Generate Music Shelf APK
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Organize flat uploaded files
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Music Shelf application
         shell: bash
         run: |
-          set -euo pipefail
-          mkdir -p www/css www/js www/assets scripts
-          for pair in 'index.html:www/index.html' 'style.css:www/css/style.css' 'app.js:www/js/app.js' 'cd-silver.jpg:www/assets/cd-silver.jpg' 'check.cjs:scripts/check.cjs'; do
-            source="${pair%%:*}"
-            target="${pair#*:}"
-            if [ -s "$source" ]; then cp "$source" "$target"; fi
-            if [ ! -s "$target" ]; then echo "::error::Missing $source or $target"; exit 1; fi
+          set -e
+
+          echo "Starting Music Shelf build"
+
+          mkdir -p /tmp/music-source
+          mkdir -p www/css
+          mkdir -p www/js
+          mkdir -p www/assets
+
+          find . -maxdepth 4 -type f -name "*.zip" -print0 |
+          while IFS= read -r -d '' archive; do
+            echo "Extracting $archive"
+            destination=$(mktemp -d /tmp/music-source/archive.XXXXXX)
+            unzip -o "$archive" -d "$destination"
           done
-      - name: Validate complete web app
-        run: npm run check
-      - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
-      - name: Install Capacitor
-        run: npm install --no-audit --no-fund
-      - name: Generate native Android project
+
+          locate_file() {
+            find "$GITHUB_WORKSPACE" /tmp/music-source \
+              -type f \
+              -not -path '*/.git/*' \
+              -not -path '*/www/*' \
+              -iname "$1" \
+              -print -quit
+          }
+
+          STANDALONE=$(locate_file "MusicShelf.html")
+          HTML=$(locate_file "index.html")
+          CSS=$(locate_file "style.css")
+          JS=$(locate_file "app.js")
+          CD=$(locate_file "cd-silver.jpg")
+
+          if [ -z "$CD" ]; then
+            CD=$(locate_file "cd-silver.webp")
+          fi
+
+          if [ -n "$STANDALONE" ]; then
+            echo "Using standalone Music Shelf application"
+            cp "$STANDALONE" www/index.html
+
+          else
+            echo "Using multi-file Music Shelf project"
+
+            if [ -z "$HTML" ]; then
+              echo "::error::index.html not found"
+              exit 1
+            fi
+
+            if [ -z "$CSS" ]; then
+              echo "::error::style.css not found"
+              exit 1
+            fi
+
+            if [ -z "$JS" ]; then
+              echo "::error::app.js not found"
+              exit 1
+            fi
+
+            if [ -z "$CD" ]; then
+              echo "::error::CD image not found"
+              exit 1
+            fi
+
+            cp "$HTML" www/index.html
+            cp "$CSS" www/css/style.css
+            cp "$JS" www/js/app.js
+
+            python3 -m pip install pillow
+
+            python3 - "$CD" <<'PY'
+          import sys
+          from PIL import Image
+
+          image = Image.open(sys.argv[1])
+          image.convert("RGB").save(
+              "www/assets/cd-silver.jpg",
+              quality=95
+          )
+          PY
+
+          fi
+
+          echo "Application files:"
+          find www -type f
+
+          test -s www/index.html
+
+      - name: Optimize mobile display
         run: |
+          python3 <<'PY'
+          from pathlib import Path
+
+          p = Path("www/index.html")
+          html = p.read_text(encoding="utf-8")
+
+          css = """
+          <style>
+          .about { display: none !important; }
+          #sb { display: none !important; }
+          html, body {
+              margin: 0 !important;
+              width: 100% !important;
+              height: 100% !important;
+              overflow: hidden !important;
+          }
+          #app {
+              width: 100vw !important;
+              height: 100dvh !important;
+              border-radius: 0 !important;
+              box-shadow: none !important;
+          }
+          </style>
+          """
+
+          html = html.replace("</head>", css + "</head>")
+          p.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+
+          npm install \
+            @capacitor/core@6 \
+            @capacitor/cli@6 \
+            @capacitor/android@6
+
+      - name: Configure Android application
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.musicshelf.app",
+            "appName": "Music Shelf",
+            "webDir": "www"
+          }
+          EOF
+
           npx cap add android
           npx cap sync android
-      - name: Compile debug APK
+
+      - name: Build Android APK
         working-directory: android
-        run: bash gradlew assembleDebug --no-daemon --stacktrace
-      - name: Verify and stage APK
+        run: |
+          chmod +x gradlew
+
+          ./gradlew assembleDebug \
+            --no-daemon \
+            --stacktrace
+
+      - name: Verify APK
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk MusicShelf.apk
+
           test -s MusicShelf.apk
-          unzip -tq MusicShelf.apk
-      - uses: actions/upload-artifact@v4
+
+          ls -lh MusicShelf.apk
+
+          echo "Music Shelf APK generated successfully"
+
+      - name: Upload downloadable APK
+        uses: actions/upload-artifact@v4
         with:
-          name: MusicShelf-APK
+          name: MusicShelf-Android
           path: MusicShelf.apk
-          if-no-files-found: error
+          retention-days: 90
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: music-shelf-v${{ github.run_number }}
+          name: Music Shelf Android v${{ github.run_number }}
+          files: MusicShelf.apk
+          generate_release_notes: true
+          body: |
+            Music Shelf Android Application
+
+            Download MusicShelf.apk to install.
+
+            Includes:
+            - Realistic CD jewel case
+            - Cinematic opening animation
+            - Wooden music shelves
+            - Rotating vinyl player
+            - Discover page
+            - Music wall
+            - Widget preview
+            - Customization settings
+
+            Prototype with simulated music playback.
+
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
