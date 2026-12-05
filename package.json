@@ -1,0 +1,1 @@
+{"name":"music-shelf","version":"1.3.0","private":true,"scripts":{"check":"node scripts/check.cjs"},"dependencies":{"@capacitor/core":"6.2.1","@capacitor/android":"6.2.1"},"devDependencies":{"@capacitor/cli":"6.2.1"}}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Shelf</title>
+<meta name="description" content="Music Shelf — a CD jewel-case widget, walnut record shelves and a spinning vinyl player. Interactive prototype.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><path d="M3 20h18M3 12.5h18M5 12.5V5h3v7.5M10 12.5V7h3v5.5M15.2 12.5l1.9-7 2.9.8-1.7 6.2M6 20v-4.5h3V20M11 20v-5h3v5"/></symbol>
+<symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 5.6a6.4 6.4 0 0 1 6.4 6.4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></symbol>
+<symbol id="i-widget" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5.5 6l9 6-9 6z" fill="currentColor" stroke="none"/><rect x="16" y="6" width="2.4" height="12" rx=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M18.5 6l-9 6 9 6z" fill="currentColor" stroke="none"/><rect x="5.6" y="6" width="2.4" height="12" rx=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6 10 11 10H20M3 17h3.5c2 0 3.2-1.6 4.2-3.5M13.3 10c1-1.8 2.2-3 4.2-3H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a2 2 0 0 1 2-2h13M16 4l3 3-3 3M20 13v2a2 2 0 0 1-2 2H5M8 20l-3-3 3-3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-heart-f" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-wallplus" viewBox="0 0 24 24"><rect x="3" y="4" width="12.5" height="12.5" rx="1.5"/><circle cx="9.25" cy="10.25" r="2.4"/><path d="M19.5 14v7M16 17.5h7"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="7.5" r=".9"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></symbol>
+</svg>
+
+<aside class="about">
+<span class="pill">Prototype · Phase 1</span>
+<h1>Music Shelf</h1>
+<p class="tag">Your music. Your collection. Your space.</p>
+<ul>
+<li>Tap the CD on the phone's home screen to run the opening sequence.</li>
+<li>All music, regional picks and song recognition are sample data. Nothing is connected to Spotify yet.</li>
+<li>Album artwork is generated for the prototype. The real app would show artwork from Spotify.</li>
+<li>Your settings, wall and favourites are kept in this browser only.</li>
+</ul>
+</aside>
+
+<div id="app" data-s="home">
+<div id="sb"><span id="sbT">9:41</span><span class="bt"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
+<div id="toast" role="status"></div>
+
+<!-- ============ HOME SCREEN + CD WIDGET ============ -->
+<div id="home">
+<div class="hclock" id="hClock">9:41</div>
+<div class="hdate" id="hDate">Saturday, 5 December</div>
+<div id="hW"></div>
+<div class="hhint">Tap the CD case to open Music Shelf</div>
+<div class="dock">
+ <button class="ai" data-app aria-label="Phone"><span class="ic" style="background:#3f8f5a"><svg class="i" style="color:#fff"><use href="#i-speaker"/></svg></span></button>
+ <button class="ai" data-app aria-label="Browser"><span class="ic" style="background:#e9e6df"><svg class="i" style="color:#3a6ea5"><use href="#i-compass"/></svg></span></button>
+ <button class="ai" data-app aria-label="Photos"><span class="ic" style="background:#f4f1ea"><svg class="i" style="color:#c8553d"><use href="#i-grid"/></svg></span></button>
+ <button class="ai" id="appIcon" aria-label="Open Music Shelf"><span class="ic" style="background:radial-gradient(circle at 50% 40%,#3a2617,#120b07)"><svg class="i" style="color:#ecd3a0"><use href="#i-disc"/></svg></span></button>
+</div>
+</div>
+
+<!-- shared CD + vinyl styles -->
+
+<!-- ============ MAIN APP ============ -->
+<div id="main" class="hide">
+
+<!-- ===== DISCOVER ===== -->
+<section class="scr" id="s-disc">
+<div class="top"><h1>Discover</h1><div class="acts"><button class="ib" data-goto="shelf" data-focus aria-label="Search your collection"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" data-settings aria-label="Settings"><svg class="i"><use href="#i-user"/></svg></button></div></div>
+<div class="dh"><h2>Your recent vinyls</h2><small id="carCount"></small></div>
+<div class="carw"><div id="car"></div><div class="wshelf"></div><div class="carnav"><button id="carP" aria-label="Previous record"><svg class="i"><use href="#i-left"/></svg></button><button id="carN" aria-label="Next record"><svg class="i"><use href="#i-right"/></svg></button></div></div>
+<div class="dh"><h2>What the world is listening</h2></div>
+<p class="dsub">Sample picks for each region. A real build would read a licensed chart source — nothing here is live.</p>
+<div id="flags"></div>
+<div id="picks"></div>
+<div class="dh"><h2>Popular today</h2><small>Sample data</small></div>
+<div class="hs" id="pop"></div>
+<div class="dh"><h2>Shortcuts</h2></div>
+<div class="sc" id="shorts"></div>
+<div class="dh" id="shzH"><h2>Shazam &amp; Learn</h2></div>
+<div class="shz" id="shz"></div>
+</section>
+
+<!-- ===== MUSIC SHELF ===== -->
+<section class="scr" id="s-shelf">
+<div class="top"><h1>Music Shelf</h1><div class="acts"><button class="ib" id="bSel" aria-label="Select records for the wall"><svg class="i"><use href="#i-select"/></svg></button><button class="ib" id="bArr" aria-label="Rearrange albums"><svg class="i"><use href="#i-move"/></svg></button><button class="ib" data-settings aria-label="Settings"><svg class="i"><use href="#i-user"/></svg></button></div></div>
+<div class="chips" id="cats"></div>
+<div class="tools"><label class="srch"><svg class="i"><use href="#i-search"/></svg><input id="shQ" type="search" placeholder="Search records" aria-label="Search records"></label><select class="sel" id="shSort" aria-label="Sort"><option value="default">Default</option><option value="title">A–Z</option><option value="artist">Artist</option><option value="year">Newest</option></select><select class="sel" id="shGen" aria-label="Filter by genre" style="width:92px"></select></div>
+<div id="mbar"></div>
+<div id="rows"></div>
+<p class="attr">Swipe sideways to change shelves · Sample collection</p>
+</section>
+
+<!-- ===== NOW PLAYING ===== -->
+<section class="scr" id="s-np">
+<div class="npt"><button class="ib" data-goto="shelf" aria-label="Back to shelf"><svg class="i"><use href="#i-down"/></svg></button><div><small>Playing from</small><b id="npFrom">Music Shelf</b></div><button class="ib" data-settings aria-label="Settings"><svg class="i"><use href="#i-user"/></svg></button></div>
+<div id="npStage"><div id="npVpos"><div class="vinyl" id="npV"><span class="lbl" id="npLbl"></span></div><div class="sheen"></div></div><div id="npSleeve"></div></div>
+<div class="npi"><div><p id="npT"></p><div id="npA"></div></div><button class="ib" id="npWall" aria-label="Add to music wall"><svg class="i"><use href="#i-wallplus"/></svg></button><button class="ib" id="npFav" aria-label="Favourite"><svg class="i"><use href="#i-heart"/></svg></button></div>
+<div class="seek"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><div class="tm"><span id="tCur">0:00</span><span id="tDur">0:00</span></div></div>
+<div class="ctl"><button class="ib" id="bShuf" aria-label="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button><button class="ib sk" id="bPrev" aria-label="Previous"><svg class="i"><use href="#i-prev"/></svg></button><button class="big" id="bPlay" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button><button class="ib sk" id="bNext" aria-label="Next"><svg class="i"><use href="#i-next"/></svg></button><button class="ib rp" id="bRep" aria-label="Repeat"><svg class="i"><use href="#i-repeat"/></svg><i></i></button></div>
+<div class="npx"><button class="dv" id="bDev"><svg class="i"><use href="#i-speaker"/></svg><span id="devN">This phone</span></button><button class="dv" id="bViz" aria-pressed="true"><svg class="i"><use href="#i-wave"/></svg>Visualizer</button></div>
+<div id="viz"></div><div class="vizl" id="vizL">Decorative animation — not reacting to real audio</div>
+</section>
+
+<!-- ===== MUSIC WALL ===== -->
+<section class="scr" id="s-wall">
+<div class="top"><h1>Music Wall</h1><div class="acts"><button class="ib" id="wFull" aria-label="Full-screen wall"><svg class="i"><use href="#i-expand"/></svg></button><button class="ib" data-settings aria-label="Settings"><svg class="i"><use href="#i-user"/></svg></button></div></div>
+<div class="chips" id="wCols"></div>
+<div id="wHost"><div class="wst" id="wSt"><div class="wlamps"><i></i><i></i><i></i></div><div class="wfh" id="wFh"></div><div class="wpl" id="wPl"></div></div><button class="ib" id="wExit" aria-label="Exit full screen" style="background:rgba(0,0,0,.5)"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="wctl"><button class="ib" id="wPrev" aria-label="Previous"><svg class="i"><use href="#i-left"/></svg></button><button class="big" id="wPlay" aria-label="Pause slideshow"><svg class="i"><use href="#i-pause"/></svg></button><button class="ib" id="wNext" aria-label="Next"><svg class="i"><use href="#i-right"/></svg></button></div>
+<div class="pan"><h3>Transition</h3><div class="seg" id="wTr"></div>
+<div class="fld" style="margin-top:14px"><label for="wInt">Change every <b id="wIntV"></b></label><input class="rng" id="wInt" type="range" min="2" max="12" step="1"></div>
+<div class="fld"><label for="wSpd">Animation speed <b id="wSpdV"></b></label><input class="rng" id="wSpd" type="range" min="300" max="1800" step="100"></div></div>
+<div class="pan"><h3>Records on this wall</h3><div class="wl" id="wList"></div>
+<div class="brow"><button class="btn ghost" id="wAdd"><svg class="i"><use href="#i-select"/></svg>Pick from shelf</button><button class="btn ghost" id="wFavs"><svg class="i"><use href="#i-heart"/></svg>Add favourites</button></div>
+<form class="nc" id="wNew"><input id="wNewN" placeholder="New wall name" aria-label="New wall name" maxlength="24"><button class="btn" type="submit">Create</button></form></div>
+<div class="pan"><h3>Look</h3>
+<div class="fld"><span>Shelf</span><div class="seg" id="wMat"></div></div>
+<div class="fld"><span>Wall colour</span><div class="sw" id="wWc"></div></div>
+<div class="fld"><span>Spotlight colour</span><div class="sw" id="wSc"></div></div>
+<div class="fld"><label for="wSi">Lighting intensity <b id="wSiV"></b></label><input class="rng" id="wSi" type="range" min="0" max="1.6" step=".1"></div>
+<div class="fld"><label for="wGap">Record spacing <b id="wGapV"></b></label><input class="rng" id="wGap" type="range" min="4" max="30" step="1"></div>
+<div class="fld"><label for="wEx">Vinyl showing <b id="wExV"></b></label><input class="rng" id="wEx" type="range" min="0" max="45" step="1"></div>
+<div class="fld"><span>Records shown</span><div class="seg" id="wN"></div></div></div>
+<div class="pan"><h3>Home-screen wall widget</h3><div class="wwp"><div class="ww" id="wW"></div><p>Preview only. On a real phone the system decides how often widgets refresh, so the home-screen version changes records on that schedule instead of sliding smoothly.</p></div></div>
+</section>
+
+<!-- ===== WIDGET ===== -->
+<section class="scr" id="s-wid">
+<div class="top"><h1>Widget</h1><div class="acts"><button class="ib" data-settings aria-label="Settings"><svg class="i"><use href="#i-user"/></svg></button></div></div>
+<div class="wpv" id="wPv"></div>
+<div class="pan"><h3>Size</h3><div class="seg" id="wSz"></div></div>
+<div class="pan"><h3>Appearance</h3><div class="stg" id="wSty"></div></div>
+<div class="pan"><h3>Last synced song</h3><p class="info" id="wInfo"></p>
+<div class="brow"><button class="btn" id="bReplay"><svg class="i"><use href="#i-disc"/></svg>Play opening</button><button class="btn ghost" id="bHome"><svg class="i"><use href="#i-home"/></svg>Home screen</button></div></div>
+<div class="pan"><h3>How the real widget behaves</h3><ul class="notes">
+<li>iOS (WidgetKit) and Android (App Widgets / Jetpack Glance) refresh on the system's schedule, so a new song can take a moment to appear.</li>
+<li>Home screens don't allow custom 3D animation. The real app draws the same case the moment it opens and runs the opening inside the app — exactly what you see here.</li>
+<li>If Spotify is closed, the widget keeps the last song it synced.</li>
+<li>No Spotify logo is printed on the case; any required credit appears in Settings.</li></ul></div>
+</section>
+
+<!-- mini player + nav -->
+<div id="mini" class="off"><div class="md"><div class="vinyl" id="miniV"><span class="lbl" id="miniL"></span></div></div><div class="tx" id="miniTx"><b id="miniT"></b><span id="miniA"></span></div><button class="ib" id="miniP" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button><button class="ib" id="miniN" aria-label="Next"><svg class="i"><use href="#i-next"/></svg></button></div>
+<nav id="nav">
+<button data-go="disc"><svg class="i"><use href="#i-compass"/></svg>Discover</button>
+<button data-go="shelf"><svg class="i"><use href="#i-shelf"/></svg>Shelf</button>
+<button data-go="np"><svg class="i"><use href="#i-disc"/></svg>Playing</button>
+<button data-go="wall"><svg class="i"><use href="#i-grid"/></svg>Wall</button>
+<button data-go="wid"><svg class="i"><use href="#i-widget"/></svg>Widget</button>
+</nav>
+</div>
+
+<!-- opening sequence overlay -->
+<div id="intro"><div class="i3d" id="i3d"></div><button class="skip" id="iSkip">Skip</button></div>
+
+<!-- sheet -->
+<div id="sheet" aria-hidden="true"><div class="bg" data-close></div><div class="pn" role="dialog" aria-modal="true"><div class="grab"></div><div id="shIn" class="sh"></div></div></div>
+</div>
+
+<script>if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())document.documentElement.classList.add("native-app");</script>
+<script src="js/app.js"></script>
+</body>
+</html>

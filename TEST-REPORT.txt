@@ -1,0 +1,8 @@
+Music Shelf clean project — validation
+PASS: Required source paths exist and are nonempty.
+PASS: JavaScript syntax (node --check).
+PASS: HTML references to CSS and JavaScript.
+PASS: Workflow YAML parses and declares manual and main push triggers.
+PASS: Chromium mobile viewport (402 x 874), inline test harness using packaged HTML/CSS/JS/image, external fonts disabled: full CD opening sequence, all five navigation tabs, simulated play/pause, wall next, no JavaScript runtime errors during these checks.
+LIMITATION: Direct file and localhost browser navigation was blocked by the execution environment; inline harness used instead. Persistence across browser sessions was not tested.
+NOT RUN: Native Android APK compilation, dependency installation, device installation, GitHub Actions. Android SDK/Gradle are not available locally. GitHub Actions is configured to do these build steps but success has not been verified.

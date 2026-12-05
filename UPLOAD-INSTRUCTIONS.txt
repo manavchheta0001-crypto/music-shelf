@@ -1,0 +1,1 @@
+Upload all files to repository root. Then create .github/workflows/build-apk.yml in GitHub and paste the contents of build-apk.yml into it. Commit to main. The workflow organizes the flat source files automatically.

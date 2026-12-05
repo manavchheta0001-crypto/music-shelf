@@ -1,0 +1,54 @@
+name: Music Shelf Clean APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Organize flat uploaded files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p www/css www/js www/assets scripts
+          for pair in 'index.html:www/index.html' 'style.css:www/css/style.css' 'app.js:www/js/app.js' 'cd-silver.jpg:www/assets/cd-silver.jpg' 'check.cjs:scripts/check.cjs'; do
+            source="${pair%%:*}"
+            target="${pair#*:}"
+            if [ -s "$source" ]; then cp "$source" "$target"; fi
+            if [ ! -s "$target" ]; then echo "::error::Missing $source or $target"; exit 1; fi
+          done
+      - name: Validate complete web app
+        run: npm run check
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+      - name: Generate native Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Compile debug APK
+        working-directory: android
+        run: bash gradlew assembleDebug --no-daemon --stacktrace
+      - name: Verify and stage APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk MusicShelf.apk
+          test -s MusicShelf.apk
+          unzip -tq MusicShelf.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicShelf-APK
+          path: MusicShelf.apk
+          if-no-files-found: error
